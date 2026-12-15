@@ -10,7 +10,7 @@ void main() {
     expect(find.text('Zeng LiXin'), findsOneWidget);
     expect(find.text('Student'), findsOneWidget);
     expect(find.byType(Image), findsNWidgets(4));
-    expect(find.text('random Text'), findsNWidgets(3));
+    expect(find.text('random image'), findsNWidgets(3));
     await tester.tap(find.byTooltip('Print greeting'));
     await tester.pump();
     expect(tester.takeException(), isNull);
