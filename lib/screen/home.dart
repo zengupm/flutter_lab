@@ -3,8 +3,11 @@
 // Import Flutter Material Design components.
 import 'package:flutter/material.dart';
 
-// Import the reusable Block widget.
+// Import the reusable information cards.
 import 'package:lab/block.dart';
+
+// Import the interactive mood selector.
+import 'package:lab/component/mood_selector.dart';
 
 // Create the home screen.
 class Home extends StatelessWidget {
@@ -88,6 +91,7 @@ class Home extends StatelessWidget {
                 ),
               ),
 
+              // Add space between the image and name.
               const SizedBox(height: 30),
 
               // Display the student name.
@@ -101,6 +105,13 @@ class Home extends StatelessWidget {
                 ),
               ),
 
+              const SizedBox(height: 10),
+
+              // Lab 6: Display the interactive mood selector.
+              // Allow the user to select sad, happy or angry.
+              const MoodSelector(),
+
+              // Add space below the mood selector.
               const SizedBox(height: 10),
 
               // Create the student badge.
