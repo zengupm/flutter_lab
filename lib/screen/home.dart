@@ -1,25 +1,42 @@
 // Adapted from Kyle Boudville's SSW3301 lab.
+
+// Import Flutter Material Design components.
 import 'package:flutter/material.dart';
+
+// Import the reusable Block widget.
 import 'package:lab/block.dart';
 
 // Create the home screen.
 class Home extends StatelessWidget {
-  const Home({super.key});
+  // Store whether dark mode is currently active.
+  final bool isDarkMode;
 
-  // Student name and profile image.
+  // Receive a function that changes the application theme.
+  final void Function() onToggleTheme;
+
+  // Receive the theme information from main.dart.
+  const Home({
+    super.key,
+    required this.isDarkMode,
+    required this.onToggleTheme,
+  });
+
+  // Store the student name and profile image path.
   static const name = 'Zeng LiXin';
   static const photo = 'assets/images/stailvell.webp';
 
-  // Print a greeting when the button is pressed.
+  // Print a greeting when the profile button is pressed.
   void doSomething(String name) {
     debugPrint('Hello $name');
   }
 
+  // Build the home screen interface.
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Application header.
+      // Create the application header.
       appBar: AppBar(
+        // Display a button on the left side.
         leading: IconButton(
           tooltip: 'Print greeting',
           onPressed: () {
@@ -27,8 +44,30 @@ class Home extends StatelessWidget {
           },
           icon: const Icon(Icons.admin_panel_settings),
         ),
+
+        // Display the application title in the centre.
         centerTitle: true,
         title: const Text('My first App'),
+
+        // Display the theme button on the right side.
+        actions: [
+          IconButton(
+            // Show the action available to the user.
+            tooltip: isDarkMode
+                ? 'Switch to light mode'
+                : 'Switch to dark mode',
+
+            // Show a sun in dark mode and a moon in light mode.
+            icon: Icon(
+              isDarkMode
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+
+            // Call the theme function from main.dart.
+            onPressed: onToggleTheme,
+          ),
+        ],
       ),
 
       // Allow scrolling on smaller screens.
@@ -36,6 +75,7 @@ class Home extends StatelessWidget {
         child: Center(
           child: Column(
             children: [
+              // Add space above the profile image.
               const SizedBox(height: 40),
 
               // Display the circular profile image.
@@ -69,10 +109,14 @@ class Home extends StatelessWidget {
                   horizontal: 19,
                   vertical: 3,
                 ),
+
+                // Set the badge colour and rounded corners.
                 decoration: BoxDecoration(
                   color: Colors.black,
                   borderRadius: BorderRadius.circular(10),
                 ),
+
+                // Arrange the school icon and text horizontally.
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -95,12 +139,13 @@ class Home extends StatelessWidget {
 
               const SizedBox(height: 30),
 
-              // Display three reusable Block widgets.
+              // Display three reusable information cards.
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 14),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    // First card with a green background.
                     Expanded(
                       child: Block(
                         photo,
@@ -108,6 +153,8 @@ class Home extends StatelessWidget {
                         colours: Colors.green,
                       ),
                     ),
+
+                    // Second card with a blue background.
                     Expanded(
                       child: Block(
                         photo,
@@ -115,6 +162,8 @@ class Home extends StatelessWidget {
                         colours: Colors.blue,
                       ),
                     ),
+
+                    // Third card with a red background.
                     Expanded(
                       child: Block(
                         photo,
@@ -126,6 +175,7 @@ class Home extends StatelessWidget {
                 ),
               ),
 
+              // Add space at the bottom of the screen.
               const SizedBox(height: 20),
             ],
           ),
