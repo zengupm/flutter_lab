@@ -14,14 +14,18 @@ class Home extends StatelessWidget {
   // Store whether dark mode is currently active.
   final bool isDarkMode;
 
-  // Receive a function that changes the application theme.
+  // Receive the function that changes the application theme.
   final void Function() onToggleTheme;
 
-  // Receive the theme information from main.dart.
+  // Lab 7: Receive the bottom navigation bar.
+  final Widget bottomBar;
+
+  // Receive the required information from main.dart.
   const Home({
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
+    required this.bottomBar,
   });
 
   // Store the student name and profile image path.
@@ -192,6 +196,10 @@ class Home extends StatelessWidget {
           ),
         ),
       ),
+
+      // Lab 7: Display the bottom navigation bar.
+      // Allow users to switch between the two screens.
+      bottomNavigationBar: bottomBar,
     );
   }
 }
